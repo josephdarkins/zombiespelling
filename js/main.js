@@ -92,7 +92,7 @@ function newGame() {
   memory = {}; spellLog = []; round = 0; particles = []; seenTypes = new Set(); afterHorde = false; selected = null; paused = false;
   buildTray();
   show('game');
-  resize();
+  resize(); requestAnimationFrame(resize);
   spellingRound();
 }
 
@@ -110,9 +110,9 @@ async function spellingRound() {
   show('game');
   G.phase = 'prep';
   updateHud();
-  $('startWave').textContent = G.wave === 0 ? 'Bring on the zombies!' : `Start wave ${G.wave + 1}`;
+  $('startWave').textContent = `Start wave ${G.wave + 1}!`;
   $('startWave').classList.add('show');
-  if (G.wave === 0) toast(null, 'Place your weapons!', 'Tap a weapon at the top, then tap a square on the grass. Zombies come from the right.');
+  if (G.wave === 0) toast(null, 'Place your weapons!', `Tap a weapon${L && L.mode === 'side' ? ' on the left' : ' at the top'}, then tap a square on the grass. Zombies come from the right.`);
   if (G.wave + 1 === ECON.hordeWave) toast('boss', `Next: ${G.theme.boss.name}!`, 'The Head is coming. Save some stars for a Stink Bomb!');
 }
 
@@ -182,12 +182,20 @@ function resize() {
   const dpr = Math.min(2, devicePixelRatio || 1);
   const W = innerWidth, H = innerHeight;
   cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
-  const top = document.querySelector('.hud').offsetHeight || 76;
-  const tile = Math.max(30, Math.min(W / (COLS + 2.1), (H - top - 14) / (ROWS + 0.35)));
-  const boardW = (COLS + 2.1) * tile;
-  const ox = Math.max(0, (W - boardW) / 2) + tile * 1.2;
-  const oy = top + Math.max(6, (H - top - ROWS * tile) / 2) + tile * 0.1;
-  L = { W, H, dpr, tile, ox, oy, rows: ROWS, cols: COLS };
+  // Wide, short screens (phones on their side): weapons on the left, info on the right, board in the middle
+  const mode = W / H >= 1.5 && H <= 640 ? 'side' : 'top';
+  document.body.dataset.layout = mode;
+  let x0 = 0, areaW = W, top = 0, areaH = H;
+  if (mode === 'side') {
+    x0 = document.querySelector('.hud').offsetWidth;
+    areaW = W - x0 - document.querySelector('.panel').offsetWidth;
+  } else {
+    top = 76; areaH = H - top - 86;   // 86px strip under the board for messages and the start button
+  }
+  const tile = Math.max(30, Math.min(areaW / (COLS + 2.1), (areaH - 8) / (ROWS + 0.35)));
+  const ox = x0 + Math.max(0, (areaW - (COLS + 2.1) * tile) / 2) + tile * 1.2;
+  const oy = top + Math.max(tile * 0.32, (areaH - ROWS * tile) / 2 + tile * 0.1);
+  L = { W, H, dpr, tile, ox, oy, rows: ROWS, cols: COLS, mode };
   bgCache = null;
   checkRotate();
 }
@@ -260,7 +268,7 @@ function toast(kind, title, text, tag = '') {
   else if (kind) el.appendChild(iconCanvas('zombie', kind, G.theme, 60));
   el.insertAdjacentHTML('beforeend', `<div>${tag ? `<em>${esc(tag)}</em>` : ''}<b>${esc(title)}</b><small>${esc(text)}</small></div>`);
   el.classList.add('show');
-  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 4200);
+  clearTimeout(toastT); toastT = setTimeout(() => el.classList.remove('show'), 5000);
 }
 
 // ---------- Particles ----------
@@ -556,7 +564,7 @@ function render(t, dt) {
 }
 
 // ---------- Test hook (only with ?debug in the address) ----------
-if (/[?&]debug/.test(location.search)) window.__zt = { get G() { return G; }, addStars: n => { addStars(G, n); updateHud(); } };
+if (/[?&]debug/.test(location.search)) window.__zt = { get G() { return G; }, get L() { return L; }, addStars: n => { addStars(G, n); updateHud(); } };
 
 // ---------- First visit tip ----------
 if (!store.get('seenIntro', false)) store.set('seenIntro', true);

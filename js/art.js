@@ -345,8 +345,8 @@ export function drawBackground(ctx, L, theme, t = 0) {
     p.ell(sw - tile * 0.2, dy + tile * 0.38, 2.5, 2.5, '#ffd21f', null);
   }
   // sign
-  ctx.save(); ctx.translate(sw * 0.45, by + 4);
-  const sgw = Math.min(sw * 0.9, tile * 1.2);
+  ctx.save(); ctx.translate(ox - tile * 0.62, by + 4);
+  const sgw = tile * 1.1;
   p.rr(-sgw / 2, 0, sgw, tile * 0.42, 6, '#1d6b3a', '#0e3b1f', 2);
   p.text('POWNALL', 0, tile * 0.13, Math.max(8, tile * 0.13), '#fff');
   p.text('GREEN', 0, tile * 0.29, Math.max(8, tile * 0.13), '#ffd21f');

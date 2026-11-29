@@ -54,11 +54,15 @@ button{font:inherit;color:inherit}
 .chip.sel.now::after{color:#14522c}
 .testline{min-height:1.4em;margin:4px 0 14px;font-weight:800;color:#c6ff7a}
 
-/* game HUD */
+/* game HUD
+   Two layouts, chosen in main.js resize():
+   - top:  weapon bar across the top, messages and the start button in a strip under the board (iPads, tall screens)
+   - side: weapons in a column on the left, info, messages and the start button in a column on the right (landscape phones)
+   Either way, nothing sits on top of the lawn. */
 #game{background:#2a1a10}
 #board{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
-.hud{position:absolute;overflow:hidden;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:6px max(8px,var(--safe-r)) 6px max(8px,var(--safe-l));
-  background:linear-gradient(rgba(20,14,8,.85),rgba(20,14,8,.6));z-index:5;height:76px}
+.hud{position:absolute;left:0;right:0;top:0;display:flex;align-items:center;gap:8px;padding:6px 250px 6px max(8px,var(--safe-l));
+  background:linear-gradient(rgba(20,14,8,.9),rgba(20,14,8,.75));z-index:5;height:76px;overflow:hidden}
 .stars-box{flex:none;display:flex;align-items:center;gap:6px;background:#3b2a1a;border:3px solid var(--gold);border-radius:14px;padding:4px 10px;color:#fff;font:700 24px Fredoka,Nunito,system-ui,sans-serif;min-width:96px;justify-content:center}
 .stars-box .star-ico{font-size:26px}
 .stars-box.bump{animation:bump .4s}
@@ -68,27 +72,48 @@ button{font:inherit;color:inherit}
 .card{position:relative;flex:1 1 0;max-width:60px;min-width:44px;width:60px;height:62px;border-radius:10px;border:3px solid #6b4a2b;background:#f7e9c9;padding:0;cursor:pointer;overflow:hidden;
   display:flex;flex-direction:column;align-items:center;justify-content:flex-end;box-shadow:0 3px 0 rgba(0,0,0,.35)}
 .card canvas{position:absolute;top:0;left:50%;transform:translateX(-50%)}
-.card .cost{position:relative;z-index:1;width:100%;background:rgba(43,26,16,.85);color:#fff;font:700 13px Fredoka,Nunito,system-ui,sans-serif;line-height:16px}
+.card .cost{position:relative;z-index:1;width:100%;background:rgba(43,26,16,.85);color:#fff;font:700 13px Fredoka,Nunito,system-ui,sans-serif;line-height:16px;text-align:center}
 .card .cd{position:absolute;left:0;right:0;top:0;background:rgba(30,30,30,.55);z-index:2}
-.card.sel{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold),0 3px 0 rgba(0,0,0,.35);transform:translateY(-2px)}
+.card.sel{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold),0 3px 0 rgba(0,0,0,.35)}
 .card.poor{filter:grayscale(.85) brightness(.85)}
 .card.shovel{background:#cfd8dc}
 .card.shovel svg{left:50%!important;transform:translateX(-50%)}
-.hud-right{flex:none;display:flex;align-items:center;gap:6px}
-.info{display:flex;flex-direction:column;align-items:flex-end;color:#fff;font:700 14px Fredoka,Nunito,system-ui,sans-serif;line-height:1.15}
+
+.panel{position:absolute;inset:0;pointer-events:none;z-index:5}
+.panel>*{pointer-events:auto}
+.info-row{position:absolute;top:0;right:0;height:76px;display:flex;align-items:center;gap:6px;padding:0 max(8px,var(--safe-r)) 0 8px}
+.info{display:flex;flex-direction:column;align-items:flex-end;white-space:nowrap;color:#fff;font:700 14px Fredoka,Nunito,system-ui,sans-serif;line-height:1.15;min-width:92px}
 #hearts{color:#ff6b6b;letter-spacing:1px}
-.banner{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%) scale(.6);opacity:0;pointer-events:none;z-index:6;text-align:center;
-  font:700 clamp(30px,6vw,64px) Fredoka,Nunito,system-ui,sans-serif;color:#fff;-webkit-text-stroke:3px #2b1a10;paint-order:stroke fill;text-shadow:0 6px 0 #2b1a10;transition:all .25s;width:92%}
-.banner small{display:block;font-size:.45em;color:var(--gold);-webkit-text-stroke:2px #2b1a10}
-.banner.show{opacity:1;transform:translate(-50%,-50%) scale(1)}
-.toast{position:absolute;right:max(10px,var(--safe-r));bottom:max(10px,var(--safe-b));z-index:6;display:flex;gap:10px;align-items:center;max-width:min(420px,70vw);
-  background:var(--card);border:3px solid #2b1a10;border-radius:16px;padding:8px 12px;box-shadow:0 5px 0 rgba(0,0,0,.35);transform:translateY(160%);transition:transform .3s;pointer-events:none}
-.toast.show{transform:none}
-.toast b{font-family:Fredoka,Nunito,system-ui,sans-serif;font-size:18px;display:block}.toast small{display:block;font-size:13px;line-height:1.25}
-.toast em{font-style:normal;font:700 12px Fredoka,Nunito,system-ui,sans-serif;color:var(--red)}
-.startwave{position:absolute;left:50%;bottom:max(14px,var(--safe-b));transform:translateX(-50%);z-index:6;display:none;font-size:22px;padding:14px 26px;animation:pulse 1.3s infinite}
-.startwave.show{display:block}
-@keyframes pulse{50%{transform:translateX(-50%) scale(1.05)}}
+.msgs{position:absolute;left:max(10px,var(--safe-l));right:240px;bottom:max(8px,var(--safe-b));height:70px;display:flex;gap:10px;align-items:center;pointer-events:none}
+.banner{flex:none;max-width:45%;opacity:0;transition:opacity .2s;font:700 24px Fredoka,Nunito,system-ui,sans-serif;color:#fff;line-height:1.05;
+  -webkit-text-stroke:2px #2b1a10;paint-order:stroke fill;text-shadow:0 3px 0 #2b1a10}
+.banner small{display:block;font-size:15px;color:var(--gold);-webkit-text-stroke:1px #2b1a10;margin-top:2px}
+.banner.show{opacity:1}
+.toast{flex:1;display:flex;gap:10px;align-items:center;background:var(--card);border:3px solid #2b1a10;border-radius:14px;padding:6px 10px;box-shadow:0 4px 0 rgba(0,0,0,.35);
+  opacity:0;transition:opacity .25s;max-width:440px;min-height:60px}
+.toast.show{opacity:1}
+.toast canvas{flex:none}
+.toast b{font:700 17px Fredoka,Nunito,system-ui,sans-serif;display:block;line-height:1.1}.toast small{display:block;font-size:13px;line-height:1.25}
+.toast em{font-style:normal;font:700 11px Fredoka,Nunito,system-ui,sans-serif;color:var(--red);letter-spacing:.5px}
+.startwave{position:absolute;right:max(10px,var(--safe-r));bottom:max(10px,var(--safe-b));display:none;font-size:19px;min-height:52px;padding:10px 18px;width:220px}
+.startwave.show{display:block;animation:pulse 1.3s infinite}
+@keyframes pulse{50%{transform:scale(1.04)}}
+
+/* side layout for landscape phones */
+body[data-layout=side] .hud{right:auto;bottom:0;height:auto;width:calc(128px + var(--safe-l));flex-direction:column;align-items:stretch;gap:6px;padding:8px 6px 8px max(6px,var(--safe-l));
+  background:rgba(20,14,8,.92)}
+body[data-layout=side] .stars-box{min-width:0;font-size:20px;padding:2px 6px}
+body[data-layout=side] .tray{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;overflow:visible;align-content:start}
+body[data-layout=side] .card{width:auto;max-width:none;min-width:0;height:min(56px,calc((100dvh - 66px) / 5 - 6px))}
+body[data-layout=side] .card canvas{top:-2px}
+body[data-layout=side] .panel{left:auto;width:calc(176px + var(--safe-r));background:rgba(20,14,8,.92);display:flex;flex-direction:column;gap:8px;padding:8px max(8px,var(--safe-r)) 8px 8px;pointer-events:auto}
+body[data-layout=side] .info-row{position:static;height:auto;padding:0;justify-content:space-between}
+body[data-layout=side] .info{align-items:flex-start;min-width:0}
+body[data-layout=side] .msgs{position:static;flex:1;height:auto;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;overflow:hidden}
+body[data-layout=side] .banner{max-width:none;font-size:20px;text-align:center}
+body[data-layout=side] .toast{flex:none;flex-direction:column;align-items:flex-start;gap:4px;min-height:0;max-width:none}
+body[data-layout=side] .toast canvas{display:none}
+body[data-layout=side] .startwave{position:static;width:100%;font-size:17px;padding:8px 10px}
 .popover{position:absolute;z-index:7;display:none;background:var(--card);border:3px solid #2b1a10;border-radius:16px;padding:10px;box-shadow:0 6px 0 rgba(0,0,0,.35);min-width:200px}
 .popover.show{display:block}
 .popover h3{font-size:18px;margin-bottom:6px}
@@ -182,7 +207,6 @@ button{font:inherit;color:inherit}
   .title-art{aspect-ratio:auto;height:calc(100vh - 32px)}
   .title-panel h1{font-size:32px}.lead{display:none}
   .btn.big{font-size:22px;padding:10px}
-  .hud{height:64px}.card{width:52px;height:54px}.stars-box{min-width:78px;font-size:20px}
   .sp-card{padding:10px 16px 14px}.sp-mode{font-size:26px;margin-top:2px;display:inline}.sp-help{margin:0 0 6px;font-size:15px}
   .btn.hear{min-height:40px;padding:6px 14px;font-size:16px}.sp-prize{margin:4px 0 0;font-size:14px}
   .slots{margin:8px 0 6px;min-height:50px}.tiles{gap:8px}.sp-actions{margin-top:8px}.sp-actions .btn{min-height:42px;padding:6px 14px}
