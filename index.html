@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1d6b3a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Zombie Teachers">
+<meta name="description" content="Defend Pownall Green from zombie teachers. Spell your weekly words to power up your defences!">
+<title>Zombie Teachers vs Pownall Green</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Title screen -->
+<section id="title" class="screen show">
+  <div class="title-wrap">
+    <div class="title-art"><canvas id="titleCanvas"></canvas></div>
+    <div class="title-panel">
+      <h1><span>Zombie Teachers</span><small>vs</small><b>Pownall Green</b></h1>
+      <p class="lead">The teachers have turned into zombies! Spell your words to power up your weapons and save the school.</p>
+      <div class="field">
+        <label for="playerName">Your name</label>
+        <input id="playerName" maxlength="12" autocomplete="off" autocapitalize="words" placeholder="e.g. Super Sam">
+      </div>
+      <div class="weeks" id="weekChips" role="radiogroup" aria-label="Spelling list"></div>
+      <p class="testline" id="testLine"></p>
+      <button class="btn go big" id="playBtn">Play!</button>
+      <div class="row">
+        <button class="btn ghost" id="boardBtn">Leaderboard</button>
+        <button class="btn ghost" id="guideBtn">Zombie guide</button>
+        <button class="btn ghost" id="setBtn">Grown-ups</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Game -->
+<section id="game" class="screen">
+  <canvas id="board"></canvas>
+  <div class="hud">
+    <div class="stars-box"><span class="star-ico"></span><b id="starCount">0</b></div>
+    <div class="tray" id="tray"></div>
+    <div class="hud-right">
+      <div class="info"><span id="waveLabel">Wave 1</span><span id="timeLabel">0:00</span><span id="hearts"></span></div>
+      <button class="btn icon" id="muteBtn" aria-label="Sound on or off"></button>
+      <button class="btn icon" id="pauseBtn" aria-label="Pause"><svg viewBox="0 0 24 24" width="22" height="22"><rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"/><rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"/></svg></button>
+    </div>
+  </div>
+  <div class="banner" id="banner"></div>
+  <div class="toast" id="toast"></div>
+  <button class="btn go startwave" id="startWave">Bring on the zombies!</button>
+  <div class="popover" id="popover"></div>
+</section>
+
+<!-- Spelling rounds -->
+<section id="spell" class="screen overlay"><div class="sp-wrap" id="spellRoot"></div></section>
+
+<!-- Dialogs -->
+<div id="modal" class="modal"><div class="modal-box" id="modalBox"></div></div>
+<div id="rotate" class="rotate"><div><svg viewBox="0 0 64 64" width="72" height="72"><rect x="20" y="6" width="24" height="44" rx="5" fill="none" stroke="#fff" stroke-width="4"/><path d="M8 40a24 24 0 0 0 24 18" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linecap="round"/><path d="M28 54l4 4-5 3" fill="none" stroke="#ffd21f" stroke-width="4" stroke-linecap="round"/></svg><p>Turn your phone sideways to fight the zombies!</p></div></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

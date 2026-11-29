@@ -1,0 +1,11 @@
+<!DOCTYPE html><html><body style="margin:0"><canvas id="c" width="512" height="512"></canvas>
+<script type="module">
+import { drawZombie } from '../js/art.js';
+import { themeFor } from '../js/content.js';
+const c = document.getElementById('c'), x = c.getContext('2d');
+const g = x.createRadialGradient(256, 200, 40, 256, 256, 360); g.addColorStop(0, '#3fae5f'); g.addColorStop(1, '#14522c');
+x.fillStyle = g; x.fillRect(0, 0, 512, 512);
+x.fillStyle = '#ffd21f'; x.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = i % 2 ? 70 : 150; x.lineTo(256 + Math.cos(a) * r, 250 + Math.sin(a) * r); } x.closePath(); x.globalAlpha = .35; x.fill(); x.globalAlpha = 1;
+drawZombie(x, { type: 'bogey', seed: 0.3, eating: true }, 280, 900, 640, 0.25, themeFor(1));
+document.title = 'done';
+</script></body></html>
